@@ -74,6 +74,8 @@ describe('Crypto', () => {
         it('errors on unsupported algorithm', () => {
 
             expect(() => Jwt.token.signature.generate('abc', 'unknown', 'secret')).to.throw('Unsupported algorithm');
+            expect(() => Jwt.token.signature.generate('abc', undefined, 'secret')).to.throw('Unsupported algorithm');
+            expect(() => Jwt.token.signature.generate('abc', {}, 'secret')).to.throw('Unsupported algorithm');
         });
     });
 
@@ -82,6 +84,8 @@ describe('Crypto', () => {
         it('errors on unsupported algorithm', () => {
 
             expect(() => Jwt.token.signature.verify({}, 'unknown', 'secret')).to.throw('Unsupported algorithm');
+            expect(() => Jwt.token.signature.verify({}, undefined, 'secret')).to.throw('Unsupported algorithm');
+            expect(() => Jwt.token.signature.verify({}, {}, 'secret')).to.throw('Unsupported algorithm');
         });
     });
 
