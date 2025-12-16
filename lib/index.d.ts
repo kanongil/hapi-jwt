@@ -25,7 +25,7 @@ type MaybePromise<T> = T | Promise<T>;
 export declare namespace HapiJwt {
     // Common definitions
 
-    type SupportedAlgorithm =
+    type PKAlgorithm =
         | 'RS256'
         | 'RS384'
         | 'RS512'
@@ -35,10 +35,12 @@ export declare namespace HapiJwt {
         | 'ES256'
         | 'ES384'
         | 'ES512'
+        | 'EdDSA';
+    type HmacAlgorithm =
         | 'HS256'
         | 'HS384'
-        | 'HS512'
-        | 'EdDSA';
+        | 'HS512';
+    type SupportedAlgorithm = PKAlgorithm | HmacAlgorithm;
     type NoAlgorithm = 'none';
 
     interface StandardKey {
@@ -49,7 +51,7 @@ export declare namespace HapiJwt {
         /**
          * Array of accepted algorithms
          */
-        algorithms?: SupportedAlgorithm[] | undefined;
+        algorithms?: MaybeArray<PKAlgorithm> | MaybeArray<HmacAlgorithm> | undefined;
         /**
          * String representing the key ID header.
          */
@@ -72,7 +74,7 @@ export declare namespace HapiJwt {
         /**
          * Array of accepted algorithms.
          */
-        algorithms?: SupportedAlgorithm[] | undefined;
+        algorithms?: MaybeArray<PKAlgorithm> | undefined;
     }
 
     type Key = StandardKey | JWKSKey;

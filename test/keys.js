@@ -399,5 +399,29 @@ describe('Keys', () => {
 
             await jwks.server.stop();
         });
+
+        it('cannot mix hmac and public algorithms', async () => {
+
+            const server = Hapi.server();
+            await server.register(Jwt);
+
+            expect(() => {
+
+                server.auth.strategy('jwt', 'jwt', {
+                    keys: [
+                        {
+                            key: 'wrapped_secret_with_algorithms',
+                            algorithms: ['HS256', 'RS256']
+                        }
+                    ],
+                    verify: {
+                        aud: false,
+                        iss: false,
+                        sub: false
+                    },
+                    validate: false
+                });
+            }).to.throw('"keys[0]" does not match any of the allowed types');
+        });
     });
 });
