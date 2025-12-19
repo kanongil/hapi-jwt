@@ -257,7 +257,7 @@ describe('Token', () => {
 
     describe('verifySignature()', () => {
 
-        it('validates signature', () => {
+        it('validates HMAC signature', () => {
 
             const secret = 'some_shared_secret';
             const token = Jwt.token.generate({ test: 'ok' }, secret);
@@ -265,6 +265,25 @@ describe('Token', () => {
 
             Jwt.token.verifySignature(artifacts, { key: secret, algorithm: 'HS256' });
             Jwt.token.verifySignature(artifacts, { key: secret, algorithms: ['HS256', 'HS512'] });
+        });
+
+        it('validates pubkey signature', () => {
+
+            const pair = Mock.pair();
+            const token = Jwt.token.generate({ test: 'ok' }, { key: pair.private, algorithm: 'RS256' });
+            const artifacts = Jwt.token.decode(token);
+
+            Jwt.token.verifySignature(artifacts, { key: pair.public, algorithm: 'RS256' });
+            Jwt.token.verifySignature(artifacts, { key: pair.public, algorithms: ['RS256', 'RS512'] });
+        });
+
+        it('does not allow mixing hmac with non-hmac algorithms', () => {
+
+            const pair = Mock.pair();
+            const token = Jwt.token.generate({ test: 'ok' }, { key: pair.private, algorithm: 'RS256' });
+            const artifacts = Jwt.token.decode(token);
+
+            expect(() => Jwt.token.verify(artifacts, { key: pair.public, algorithms: ['RS256', 'HS256'] })).to.throw('HMAC algorithms are mixed with others');
         });
 
         it('invalidates signature', () => {
