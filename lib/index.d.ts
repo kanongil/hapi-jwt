@@ -43,6 +43,13 @@ export declare namespace HapiJwt {
     type SupportedAlgorithm = PKAlgorithm | HmacAlgorithm;
     type NoAlgorithm = 'none';
 
+    interface NoneKey {
+        /**
+         * Array of accepted algorithms
+         */
+        algorithms: MaybeArray<NoAlgorithm>;
+    }
+
     interface StandardKey {
         /**
          * String or binary data that is used for shared secret.
@@ -202,7 +209,7 @@ export declare namespace HapiJwt {
         /**
          * The key method to be used for jwt verification.
          */
-        keys: MaybeArray<string> | MaybeArray<Buffer> | MaybeArray<Key> | NoAlgorithm[] | ((param: any) => MaybePromise<MaybeArray<string> | MaybeArray<StandardKey>>);
+        keys: MaybeArray<string> | MaybeArray<Buffer> | MaybeArray<Key> | MaybeArray<NoneKey> | ((param: any) => MaybePromise<MaybeArray<string> | MaybeArray<StandardKey>>);
         /**
          * Object to determine how key contents are verified beyond key signature. Set to false to do no verification.
          */

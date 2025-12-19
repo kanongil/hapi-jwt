@@ -67,10 +67,6 @@ describe('Keys', () => {
             },
             {
                 uri: jwks3.endpoint
-            },
-            {
-                key: '',
-                algorithms: ['none']
             }
         ];
 
